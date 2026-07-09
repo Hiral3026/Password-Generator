@@ -1,0 +1,167 @@
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --mute: #6b7280;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #e0f2fe 0%, var(--bg) 40%);
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.container {
+  width: min(520px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.12);
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.85rem;
+  text-align: center;
+}
+
+.password-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.password-display {
+  word-break: break-all;
+  font-size: 1rem;
+  color: var(--text);
+  min-height: 2.5rem;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 0.95rem 1.2rem;
+}
+
+.primary-button {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  transition: background 0.2s ease;
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
+}
+
+.secondary-button {
+  background: #e5e7eb;
+  color: var(--text);
+}
+
+.controls {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.slider-label {
+  font-size: 0.95rem;
+  color: var(--mute);
+  display: block;
+}
+
+#lengthSlider {
+  width: 100%;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text);
+}
+
+.options input {
+  width: 1rem;
+  height: 1rem;
+}
+
+.strength-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.strength-indicator {
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  min-width: 115px;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+  background: var(--warning);
+}
+
+.strength-weak {
+  background: var(--danger);
+}
+
+.strength-medium {
+  background: var(--warning);
+}
+
+.strength-strong {
+  background: var(--success);
+}
+
+@media (max-width: 420px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .password-card {
+    grid-template-columns: 1fr;
+  }
+}
